@@ -25,7 +25,6 @@
 - [How to Run](#how-to-run)
 - [Strategic Analysis](#strategic-analysis)
 - [Future Extensions](#future-extensions)
-- [Resume Bullets](#resume-bullets)
 - [References](#references)
 
 ---
@@ -435,4 +434,5 @@ where $\lambda(I_t)$ is increasing in $|I_t|$ — a **nonlinear mean-reversion**
 <p align="center">
   <sub>Built with NumPy & Matplotlib · Seed 42 · Fully Reproducible</sub>
 </p>
+
 
