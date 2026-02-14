@@ -64,7 +64,7 @@ This project formalises and simulates this exact failure mode, then demonstrates
                   │                    ↓                         │
                   │     Mark-to-Market PnL Becomes Volatile      │
                   │                    ↓                         │
-                  │     ⚠️  Catastrophic Drawdown Risk  ⚠️        │
+                  │     ⚠️  Catastrophic Drawdown Risk  ⚠️      │
                   └──────────────────────────────────────────────┘
 ```
 
@@ -136,27 +136,27 @@ t = 0, 1, 2, ..., 59999
 
 ```
 ┌──────────────────────┐     ┌──────────────────────┐
-│     PriceProcess     │     │     NoiseTrader       │
+│     PriceProcess     │     │     NoiseTrader      │
 │──────────────────────│     │──────────────────────│
-│  κ, θ, σ, p₀         │     │  activity: float      │
+│  κ, θ, σ, p₀         │     │  activity: float     │
 │──────────────────────│     │──────────────────────│
-│  simulate(n, rng)    │     │  decide(inv, rng)→int │
+│  simulate(n, rng)    │     │  decide(inv, rng)→int│
 └──────────────────────┘     └──────────────────────┘
 
-┌──────────────────────┐     ┌──────────────────────┐
+┌──────────────────────┐     ┌───────────────────────┐
 │  AdversarialTrader   │     │     MarketMaker       │
-│──────────────────────│     │──────────────────────│
-│  activity: float     │     │  s₀, α, mode         │
+│──────────────────────│     │───────────────────────│
+│  activity: float     │     │  s₀, α, mode          │
 │──────────────────────│     │  fill_decay: float    │
 │  decide(inv, rng)→int│     │  inventory, cash      │
-└──────────────────────┘     │──────────────────────│
+└──────────────────────┘     │───────────────────────│
                              │  spread() → float     │
 ┌──────────────────────┐     │  fill_probability()   │
 │  SimulationResult    │     │  quotes(mid) → (b,a)  │
 │──────────────────────│     │  try_execute(mid,ord) │
 │  label, prices       │     │  mark_to_market(mid)  │
 │  inventory, cash     │     │  record(mid)          │
-│  pnl, spread         │     └──────────────────────┘
+│  pnl, spread         │     └───────────────────────┘
 │  fill_rate           │
 └──────────────────────┘
 ```
@@ -363,8 +363,8 @@ This simulation embeds a **two-player stochastic game**:
                     └───────┬───────┘
                             │ P_t
                     ┌───────▼───────┐
-          ┌─────── │  Market Maker  │ ◄──────┐
-          │        │  (Player 1)    │        │
+          ┌─────── │  Market Maker  │ ◄─────┐
+          │        │  (Player 1)    │       │
           │        └───────┬───────┘        │
           │ quotes         │ inventory      │ orders
           │ (bid, ask)     │ I_t            │
@@ -424,16 +424,6 @@ where $\lambda(I_t)$ is increasing in $|I_t|$ — a **nonlinear mean-reversion**
 
 ---
 
-## Resume Bullets
-
-> 1. Designed and implemented a stochastic multi-agent market-making simulator with adversarial order flow, demonstrating super-diffusive inventory dynamics under static quoting and deriving an inventory-penalised adaptive spread that provably stabilises position variance.
-
-> 2. Built a Monte Carlo simulation engine (60 k+ time steps) modelling Ornstein–Uhlenbeck mid-price dynamics, heterogeneous trader archetypes, and Poisson-intensity fill probability; quantified strategy performance via variance growth rates, maximum drawdown, and mark-to-market PnL.
-
-> 3. Conducted empirical analysis of strategic interaction between a market maker and an information-aware adversary, identifying structural instability in naïve spread policies and validating an O(|I|)-penalised quoting rule that reduces inventory variance growth by 86% and maximum drawdown by 98.5%.
-
----
-
 ## References
 
 - Avellaneda, M. & Stoikov, S. (2008). *High-frequency trading in a limit order book.* Quantitative Finance, 8(3), 217–224.
@@ -445,3 +435,4 @@ where $\lambda(I_t)$ is increasing in $|I_t|$ — a **nonlinear mean-reversion**
 <p align="center">
   <sub>Built with NumPy & Matplotlib · Seed 42 · Fully Reproducible</sub>
 </p>
+
